@@ -1,0 +1,7596 @@
+{
+	"info": {
+		"_postman_id": "8583a80c-a037-4ef3-82e5-e108ac406cf1",
+		"name": "Blockchain",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32150774",
+		"_collection_link": "https://indolj-frontend-apis.postman.co/workspace/Indolj-Apis~8dc494e8-438a-4344-8d61-03853ebc3496/collection/32150774-8583a80c-a037-4ef3-82e5-e108ac406cf1?action=share&source=collection_link&creator=32150774"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Ahmer",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "siddiquiahmer970@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "ahmer123!",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload File",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "fileDirName",
+											"value": "user-profiles",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "c:\\Users\\User\\Downloads\\Secure Voting Mechanisms.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/upload-file",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"upload-file"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"AdminToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Admin",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "admin@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "Admin123!",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get All Admin",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/get-admins",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"get-admins"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election Commission",
+					"item": [
+						{
+							"name": "Create Election Commission",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"ElectionCommissionId\", response.data._id);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68fa952d92c7c07bd175186c",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Election Commission",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Election Commission",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Election Commission",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"pm.environment.set(\"ElectionId\", response.data._id);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										},
+										{
+											"key": "createdBy",
+											"value": "688f284a3f41add6122677eb",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election/:electionId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election",
+										":electionId"
+									],
+									"variable": [
+										{
+											"key": "electionId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										},
+										{
+											"key": "createdBy",
+											"value": "688f284a3f41add6122677eb",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election/:electionId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election",
+										":electionId"
+									],
+									"variable": [
+										{
+											"key": "electionId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2026",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-25",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "paused",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election/:electionId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election",
+										":electionId"
+									],
+									"variable": [
+										{
+											"key": "electionId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "User",
+					"item": [
+						{
+							"name": "UnUsed",
+							"item": [
+								{
+									"name": "Create",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{AdminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "firstName",
+													"value": "Jahanzaib",
+													"type": "text"
+												},
+												{
+													"key": "lastName",
+													"value": "Khan",
+													"type": "text"
+												},
+												{
+													"key": "age",
+													"value": "24",
+													"type": "text"
+												},
+												{
+													"key": "dateOfBirth",
+													"value": "2001-10-06",
+													"type": "text"
+												},
+												{
+													"key": "cnicNumber",
+													"value": "42101-3487789-3",
+													"type": "text"
+												},
+												{
+													"key": "address",
+													"value": "7 A Oak St, Karachi, Pakistan",
+													"type": "text"
+												},
+												{
+													"key": "gender",
+													"value": "male",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseURL}}/admin/user",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"admin",
+												"user"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{AdminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "firstName",
+													"value": "Jahanzaib",
+													"type": "text"
+												},
+												{
+													"key": "lastName",
+													"value": "Siddiqui",
+													"type": "text"
+												},
+												{
+													"key": "age",
+													"value": "24",
+													"type": "text"
+												},
+												{
+													"key": "dateOfBirth",
+													"value": "2001-10-06",
+													"type": "text"
+												},
+												{
+													"key": "cnicNumber",
+													"value": "42101-3487789-3",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "address",
+													"value": "7 A Oak St, Karachi, Pakistan",
+													"type": "text"
+												},
+												{
+													"key": "gender",
+													"value": "male",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseURL}}/admin/user/:id",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"admin",
+												"user",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": ""
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get Single",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{AdminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": []
+										},
+										"url": {
+											"raw": "{{baseURL}}/admin/user/:id",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"admin",
+												"user",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": ""
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{AdminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": []
+										},
+										"url": {
+											"raw": "{{baseURL}}/admin/user/:id",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"admin",
+												"user",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": ""
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/user",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Assign Election Commission",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/assign-role/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"assign-role",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Link For Election Commission",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/role-link/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"role-link",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Station",
+					"item": [
+						{
+							"name": "Get Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/polling-station",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"polling-station"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/polling-station/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"polling-station",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Officer",
+					"item": [
+						{
+							"name": "Get Polling Officer",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68a099ee2318c5e78b5048fc",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "68a099ee2318c5e78b504917",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "68a099ee2318c5e78b50491b",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Polling Officer",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "682863db2b7a9b6d2f7cdd56",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/polling-officer/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"polling-officer",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election Agent",
+					"item": [
+						{
+							"name": "Get Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-agent",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-agent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-agent/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-agent",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Voters",
+					"item": [
+						{
+							"name": "Get Voters",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/voter",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"voter"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Candidate",
+					"item": [
+						{
+							"name": "Get Candidate",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/candidate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"candidate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Candidate",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/candidate/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"candidate",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Election Commission",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"ElectionCommissionToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "faraz@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "Faraz123!",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "{{ecUserId}}",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "faraz123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "faraz123!",
+											"type": "text"
+										},
+										{
+											"key": "contactNumbers",
+											"value": "03172991221",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/register-user",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"register-user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "User",
+					"item": [
+						{
+							"name": "Get Users",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/user",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Assign Or Remove User Role",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "role",
+											"value": "PollingOfficer",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/assign-role/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"assign-role",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": "",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Link For User",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/role-link/:userId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"role-link",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "userId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Station",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\":\"Central High School North Nazimabad Polling Station\",\r\n    \"address\":{\r\n        \"location\":\"620 Main Street, South District\",\r\n        \"city\": \"Karachi\",\r\n        \"area\":\"6 E North Nazimabad\"\r\n    },\r\n    \"electionId\":\"{{ElectionId}}\",\r\n    \"status\": \"inactive\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Bulk",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "active",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station/bulk",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station",
+										"bulk"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station/68e374eb1e9f2c10059ec21a",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station",
+										"68e374eb1e9f2c10059ec21a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // \"name\": \"Central High College\",\r\n    // \"address\": {\r\n    //     \"location\": \"420 Main Street, Central District\",\r\n    //     \"city\": \"Karachi\",\r\n    //     \"area\": \"11-L North Karachi\"\r\n    // },\r\n    \"electionId\": \"{{ElectionId}}\",\r\n    \"candidates\": [\r\n        \"68fb54e56fd8df0878bb52c0\",\r\n        \"68fb55796fd8df0878bb52ca\",\r\n        \"68fb55f46fd8df0878bb52d5\",\r\n        \"68fb56956fd8df0878bb52df\"\r\n\r\n    ]\r\n    // ,\r\n    // \"status\": \"active\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Officer",
+					"item": [
+						{
+							"name": "un-used",
+							"item": [
+								{
+									"name": "Get Single Polling Officer",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{ElectionCommissionToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseURL}}/election-commission/polling-officer/:id",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"election-commission",
+												"polling-officer",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "",
+													"type": "string"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Create Polling Officer",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{ElectionCommissionToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "stationId",
+													"value": "68fa97d24b3dbd11699368fb",
+													"type": "text"
+												},
+												{
+													"key": "electionId",
+													"value": "{{ElectionId}}",
+													"type": "text"
+												},
+												{
+													"key": "userId",
+													"value": "68fa952d92c7c07bd175186d",
+													"type": "text"
+												},
+												{
+													"key": "status",
+													"value": "active",
+													"type": "text",
+													"disabled": true
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseURL}}/election-commission/polling-officer",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"election-commission",
+												"polling-officer"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete Polling Officer",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{ElectionCommissionToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "formdata",
+											"formdata": []
+										},
+										"url": {
+											"raw": "{{baseURL}}/election-commission/polling-officer/:id",
+											"host": [
+												"{{baseURL}}"
+											],
+											"path": [
+												"election-commission",
+												"polling-officer",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": ""
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Get Polling Officer",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68a099ee2318c5e78b5048fc",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "68a099ee2318c5e78b504917",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "68a099ee2318c5e78b50491b",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Single Polling Officer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "active",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Candidate",
+					"item": [
+						{
+							"name": "Update Candidate",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "rejectionReason",
+											"value": "Your document not proper format",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "status",
+											"value": "approved",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/candidate/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"candidate",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election Agent",
+					"item": [
+						{
+							"name": "Get Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election-agent",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election-agent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election-agent/68dafd9bcc597a1b76dbddc2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election-agent",
+										"68dafd9bcc597a1b76dbddc2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Election Agent",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election-agent/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election-agent",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Voter",
+					"item": [
+						{
+							"name": "Get Voter",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/voter",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"voter"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Voter",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/voter/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"voter",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "",
+											"type": "string"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Voter",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "voterStationId",
+											"value": "68fa97d24b3dbd11699368f9",
+											"type": "text"
+										},
+										{
+											"key": "canVote",
+											"value": "false",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/voter/68fa952d92c7c07bd1751876",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"voter",
+										"68fa952d92c7c07bd1751876"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Delete",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get By Id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "status",
+											"value": "resolved",
+											"type": "text"
+										},
+										{
+											"key": "resolutionDetails",
+											"value": "Your all queries has been resolved.",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election",
+					"item": [
+						{
+							"name": "Get Single",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										},
+										{
+											"key": "createdBy",
+											"value": "688f284a3f41add6122677eb",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election/:electionId",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election",
+										":electionId"
+									],
+									"variable": [
+										{
+											"key": "electionId",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										},
+										{
+											"key": "createdBy",
+											"value": "688f284a3f41add6122677eb",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update status",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "status",
+											"value": "paused",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/election/69149e16c9e41cb24f50093c",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"election",
+										"69149e16c9e41cb24f50093c"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Candidate",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Upload File",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "fileDirName",
+											"value": "candidate/symbols",
+											"type": "text"
+										},
+										{
+											"key": "fileDirName",
+											"value": "candidate/nomination_forms",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "fileDirName",
+											"value": "candidate/tax_returns",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "fileDirName",
+											"value": "candidate/affidavits",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "fileDirName",
+											"value": "candidate/criminal_records",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "fileDirName",
+											"value": "candidate/party_letters",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "c:\\Users\\User\\Downloads\\voterWithMobile.jpeg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/upload-file",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"upload-file"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"electionId\": \"{{ElectionId}}\",\r\n    \"party\": \"PTI\",\r\n    \"symbol\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\",\r\n    \"position\": \"NA\",\r\n    \"documents\": {\r\n        \"nomination_form\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\",\r\n        \"tax_return\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\",\r\n        \"affidavit\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\",\r\n        \"criminal_record\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\",\r\n        \"party_letter\": \"http://localhost:8000/public/candidate/symbols/1759093424495-voterWithMobile.jpeg\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"CandidateToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "farooq123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "farooq123!",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "farooq123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "farooq123!",
+											"type": "text"
+										},
+										{
+											"key": "contactNumbers",
+											"value": "031326497613",
+											"type": "text"
+										},
+										{
+											"key": "cnic",
+											"value": "42101-5678901-5",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/register",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get All Admin",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election Commission",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "681a0257d144d53a7ca5021f",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": ":mongooseID",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election-commission",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election-commission"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Election Of Pakistan 2025",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Pakistan is a democratic country.",
+											"type": "text"
+										},
+										{
+											"key": "startDate",
+											"value": "2025-05-20",
+											"type": "text"
+										},
+										{
+											"key": "endDate",
+											"value": "2025-05-22",
+											"type": "text"
+										},
+										{
+											"key": "createdBy",
+											"value": "6821beba4053556c0a1e8d94",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/election/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"election",
+										"create"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Station",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Central High College ",
+											"type": "text"
+										},
+										{
+											"key": "address",
+											"value": "420 Main Street, Central District",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "active",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-station",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-station"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Officer",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "682863db2b7a9b6d2f7cdd56",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Officer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "682863db2b7a9b6d2f7cdd56",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Election Agent",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userId\":\"68fa952d92c7c07bd1751878\",\r\n    \"electionId\":\"{{ElectionId}}\",\r\n    \"stationId\":\"68fa97d24b3dbd11699368fb\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/election-agent",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"election-agent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68d9984824c4ed3365883d89",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "68d9aa8c11d7f153547e6063",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "68daebd776c9b2d6dd73e5b8",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/election-agent",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"election-agent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Election Agent",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68d9984824c4ed3365883d89",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "68d9aa8c11d7f153547e6063",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "68daebd776c9b2d6dd73e5b8",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/election-agent/68daf51b9c2afe35d062ffd9",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"election-agent",
+										"68daf51b9c2afe35d062ffd9"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Election Agent",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "status",
+											"value": "inactice",
+											"type": "text"
+										},
+										{
+											"key": "notes",
+											"value": "Agent reported ballot box issue",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/election-agent/68dafd9bcc597a1b76dbddc2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"election-agent",
+										"68dafd9bcc597a1b76dbddc2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Election Agent",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68d9984824c4ed3365883d89",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "68d9aa8c11d7f153547e6063",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "68daebd776c9b2d6dd73e5b8",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/election-agent/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"election-agent",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issues",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										},
+										{
+											"key": "againstType",
+											"value": "polling-officer",
+											"type": "text"
+										},
+										{
+											"key": "againstName",
+											"value": "Danial",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get By Id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{CandidateToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issue",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/candidate/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"candidate",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Developer",
+			"item": [
+				{
+					"name": "Clear-DB",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/admin/developer/clear-db",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"developer",
+								"clear-db"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Intialize-app",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{baseURL}}/admin/developer/initialize-app",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"admin",
+								"developer",
+								"initialize-app"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Polling Officer",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"PollingOfficerToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "daniyal123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "daniyal123!",
+											"type": "text"
+										},
+										{
+											"key": "role",
+											"value": "PollingOfficer",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "daniyal123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "daniyal123!",
+											"type": "text"
+										},
+										{
+											"key": "contactNumbers",
+											"value": "03132661398",
+											"type": "text"
+										},
+										{
+											"key": "userId",
+											"value": "68fa952d92c7c07bd175186d",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/register-user",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"register-user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get All Admin",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Voter",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "683208b44315efbfa8a8ab7d",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "683208b54315efbfa8a8ab9c",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/voter",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"voter"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Officer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "682863db2b7a9b6d2f7cdd56",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Polling Station",
+					"item": [
+						{
+							"name": "Get Polling Station",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/polling-station",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"polling-station"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issues",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										},
+										{
+											"key": "againstType",
+											"value": "polling-officer",
+											"type": "text"
+										},
+										{
+											"key": "againstName",
+											"value": "Danial",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get By Id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issue",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Election Agent",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"ElectionAgentToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "email",
+											"value": "shaheer123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "shaheer123!",
+											"type": "text"
+										},
+										{
+											"key": "role",
+											"value": "ElectionAgent",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "68fa952d92c7c07bd1751876",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "shaheer123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "shaheer123!",
+											"type": "text"
+										},
+										{
+											"key": "contactNumbers",
+											"value": "03172991221",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/register-user",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"register-user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AdminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/admin/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get All Admin",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Voter",
+					"item": [
+						{
+							"name": "Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{PollingOfficerToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "683208b44315efbfa8a8ab7d",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "683208b54315efbfa8a8ab9c",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/polling-officer/voter",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"polling-officer",
+										"voter"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Officer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionCommissionToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "userId",
+											"value": "682863db2b7a9b6d2f7cdd56",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "682863db2b7a9b6d2f7cdd70",
+											"type": "text"
+										},
+										{
+											"key": "stationId",
+											"value": "6828642c2b7a9b6d2f7cdd7d",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-commission/polling-officer",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-commission",
+										"polling-officer"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issues",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										},
+										{
+											"key": "againstType",
+											"value": "polling-officer",
+											"type": "text"
+										},
+										{
+											"key": "againstName",
+											"value": "Danial",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get By Id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{ElectionAgentToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issue",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/election-agent/complaint/:id",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"election-agent",
+										"complaint",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \r\n}",
+									"options": {
+										"raw": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/create",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set New Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{UserToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/user/set-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"set-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forget Password",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/user/forget-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"forget-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse response JSON\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"// Save token (update the key if it's not 'token')\r",
+											"// pm.environment.set(\"Admin\", response.token);\r",
+											"\r",
+											"// Or if token is nested (e.g., response.data.token)\r",
+											"pm.environment.set(\"UserToken\", response.data);\r",
+											"\r",
+											"// if (!pm.response.statusCode(200)) {\r",
+											"//     pm.environment.unset(\"Admin\");\r",
+											"// }\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issues",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										},
+										{
+											"key": "againstType",
+											"value": "polling-officer",
+											"type": "text"
+										},
+										{
+											"key": "againstName",
+											"value": "Danial",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Voter",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Upload File",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "fileDirName",
+											"value": "voter/cnics",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "c:\\Users\\User\\Downloads\\image.png"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/voter/upload-file",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"voter",
+										"upload-file"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register Voter",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "deviceId",
+											"value": "techno1234",
+											"type": "text"
+										},
+										{
+											"key": "cnicPicture",
+											"value": "http://localhost:8000/public/voter-cnics/1761691375647-image.png",
+											"type": "text"
+										},
+										{
+											"key": "cnicNumber",
+											"value": "42101-2235545-2",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/voter/register-voter",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"voter",
+										"register-voter"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vote Casting",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "deviceId",
+											"value": "techno1234",
+											"type": "text"
+										},
+										{
+											"key": "cnicNumber",
+											"value": "42101-2235545-2",
+											"type": "text"
+										},
+										{
+											"key": "candidates",
+											"value": "68fb54e56fd8df0878bb52c0",
+											"type": "text"
+										},
+										{
+											"key": "candidates",
+											"value": "68fb55f46fd8df0878bb52d5",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/voter/vote-casting",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"voter",
+										"vote-casting"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cnic Verification",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "cnicNumber",
+											"value": "42101-0123456-0",
+											"type": "text"
+										},
+										{
+											"key": "deviceId",
+											"value": "Realme C25RMX3191RMX3191_11_F.20",
+											"type": "text"
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/voter/cnic-verification",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"voter",
+										"cnic-verification"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Complaint",
+					"item": [
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "complaintTitle",
+											"value": "Voter Vote Casting Issues",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "When voter give their fingerprint in device so they cant cast their vote.",
+											"type": "text"
+										},
+										{
+											"key": "electionId",
+											"value": "{{ElectionId}}",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "other",
+											"type": "text"
+										},
+										{
+											"key": "againstType",
+											"value": "polling-officer",
+											"type": "text"
+										},
+										{
+											"key": "againstName",
+											"value": "Danial",
+											"type": "text",
+											"disabled": true
+										}
+									],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/complaint",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"complaint"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Candiate",
+					"item": [
+						{
+							"name": "Get Candidate",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [],
+									"options": {
+										"formdata": {
+											"language": "text"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/voter/42101-0123456-0/candidate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"voter",
+										"42101-0123456-0",
+										"candidate"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credential",
+					"item": [
+						{
+							"name": "Get Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/get-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"get-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Credentials",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/update-credentials",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"update-credentials"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Profile",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/user/update-profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"user",
+										"update-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{Admin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "test123@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "password",
+											"value": "12345678",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/admin/change-password",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

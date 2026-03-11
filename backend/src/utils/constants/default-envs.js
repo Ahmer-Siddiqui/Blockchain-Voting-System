@@ -1,0 +1,16 @@
+export default Object.freeze({
+  PORT: 8000,
+  NODE_ENV: 'dev',
+  DATABASE_TYPE: 'compass',
+  DATABASE_NAME: 'bvs-backend',
+  DATABASE_USERNAME: '',
+  DATABASE_PASSWORD: '',
+  JWT_SECRET: 'X7s7QUi5dGJaCdahmKjkGPER8x5QUrlTYWdzf7D4-VI',
+  DEV_USER: 'admin',
+  DEV_PASSWORD: '',
+  DEV_EMAIL: '',
+  DEV_EMAIL_PASSWORD: '',
+  HOST_NAME: 'http://localhost:5000',
+  NETWORK: 'local',
+  LOCAL_RPC: 'http://127.0.0.1:8545',
+});
